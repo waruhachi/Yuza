@@ -1,4 +1,4 @@
-name: Build and Release Tweak
+name: Release Tweak
 
 permissions:
     contents: write
@@ -91,18 +91,15 @@ jobs:
                   fi
                 done
 
-            - name: Create GitHub Release
+            - name: Update GitHub Release
               uses: softprops/action-gh-release@v2
               env:
                 GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               with:
                 tag_name: ${{ github.event.release.tag_name }}
-                name: ${{ github.event.repository.name }}
                 body_path: release_body.md
-                files: packages/*.deb
-                draft: false
-                prerelease: false
-                make_latest: true
+                files: packages/**/*.deb
+                append_body: true
 
             - name: Delete build artifacts
               uses: geekyeggo/delete-artifact@v5
