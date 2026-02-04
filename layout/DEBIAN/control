@@ -1,0 +1,9 @@
+Package: moe.waru.yuza
+Name: Yuza
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: persistant NSUserDefaults changes
+Maintainer: waruhachi
+Author: waruhachi
+Section: Tweaks
+Depends: mobilesubstrate
